@@ -6,7 +6,7 @@ categories: [engineering]
 description: >
   LINE, Instagram, Google Sheets, Form, Apps Script에 흩어져 있던 인플루언서 성과 관리 업무를 사내 플랫폼 Influencer Performance Hub 하나로 모은 과정. 크리에이터를 식별할 고유값이 없던 문제, 매체를 넘나들던 재제출 소통, 그리고 개선 효과를 운영 데이터로 측정한 결과를 정리했다.
 image:
-  path: 
+  path: /assets/img/blog/influencer-hub/admin-resubmit-request.png
 author: LearningnRunning
 keywords: 사내플랫폼, 업무자동화, 인플루언서마케팅, OCR, NestJS, Nextjs
 seo:
@@ -46,9 +46,6 @@ sitemap:
 마케터는 업무 하나를 끝내려고 LINE, Instagram, 스프레드시트를 계속 오가야 했다.
 
 <!-- TODO-IMG: 이전 방식 전체 흐름 (Form / Sheets / Apps Script / LINE / Instagram) -->
-<p align="center">
-  <img src="" alt="이전 업무 흐름: Form, Sheets, Apps Script, LINE, Instagram" width="90%">
-</p>
 
 ### 문제 1. 크리에이터를 가리키는 고유값이 없었다
 
@@ -58,9 +55,6 @@ sitemap:
 - **재제출할 때마다 사람이 확인하고 소통해야 끝났다.** 잘못 제출한 크리에이터가 다시 제출하면, 그 제출이 누구의 어떤 게시물에 대한 것인지, 이전 제출을 대체하는 것인지를 마케터가 직접 확인해야 했다.
 
 <!-- TODO-IMG: 같은 크리에이터가 다른 ID로 들어와 시트에서 수동 매칭하던 화면 (개인정보 가림) -->
-<p align="center">
-  <img src="" alt="이전: 입력한 ID에 의존해 시트에서 동일인을 찾던 화면" width="90%">
-</p>
 
 ### 문제 2. 오제출을 발견하면 매체를 넘나들며 소통해야 했다
 
@@ -68,20 +62,13 @@ sitemap:
 
 이런 제출을 발견하면 마케터는 시트에서 그 사람을 찾고, LINE이나 Instagram DM으로 연락하고, 다시 받은 값을 시트에 손으로 메웠다. **잘못 들어온 데이터를 뒤에서 역추적해 고치는 운영**이었고, 이것이 CS 문의의 큰 비중을 차지했다.
 
-<!-- 비교: 오제출 예시 캡처 / LINE으로 재요청하던 대화 -->
-<p align="center">
-  <img src="" alt="오제출 예시: 인사이트가 아닌 피드 캡처" width="45%">
-  <img src="" alt="이전: LINE으로 개별 재요청하던 대화" width="45%">
-</p>
+<!-- TODO-IMG: 이전 — LINE으로 개별 재요청하던 대화 (개인정보 가림) -->
 
 ### 문제 3. 스크린샷을 눈으로 읽고 손으로 옮겼다
 
 인사이트 스크린샷을 한 장씩 열어 좋아요·댓글·저장·리치를 읽고 시트에 기입했다. 반복 작업이라 숫자 하나를 잘못 옮겨도 알아채기 어려웠다.
 
-<p align="center">
-  <img src="" alt="제출된 인사이트 스크린샷 예시" width="45%">
-  <img src="" alt="수치를 직접 옮겨 적던 스프레드시트" width="45%">
-</p>
+<!-- TODO-IMG: 이전 — 수치를 직접 옮겨 적던 스프레드시트 -->
 
 ### 문제 4. 제출이 몰리면 기록이 흔들렸다
 
@@ -96,9 +83,6 @@ Apps Script와 시트는 시작하기엔 좋지만, 마감일처럼 제출이 �
 플랫폼은 마케터용 **Admin**과 인플루언서용 **Creator 화면**으로 나뉜다.
 
 <!-- TODO-IMG: 전체 구조 다이어그램 (Admin / Creator / API / Worker / OCR / 외부 연동) -->
-<p align="center">
-  <img src="" alt="Influencer Performance Hub 구조" width="90%">
-</p>
 
 ### 2-1. 로그인으로 크리에이터를 식별한다 (문제 1)
 
@@ -114,10 +98,9 @@ Instagram ID는 바뀔 수 있으므로 식별자가 아니라 **회원에 딸�
 
 입력 단계에서도 걸렀다. 플랫폼별 계정 ID 규칙(문자셋·길이)을 검사하고, 깨진 프로필 URL에서 ID를 복구하고, 저장 전에 프로필을 열어 확인하게 했다. 투고 URL이 등록된 계정의 게시물인지도 대조한다.
 
-<!-- 비교: 이전 ID 텍스트 입력 vs 이후 LINE/Instagram 로그인 + 계정 병합 -->
+<!-- TODO-IMG: 이전 — Instagram ID를 직접 입력하던 폼 -->
 <p align="center">
-  <img src="" alt="이전: Instagram ID를 직접 입력하던 폼" width="45%">
-  <img src="" alt="이후: 로그인 기반 제출과 계정 병합 화면" width="45%">
+  <img src="/assets/img/blog/influencer-hub/creator-home.png" alt="LINE 로그인 후 열리는 크리에이터 홈. 제출 대기·확인 필요·완료 건수와 참여 중인 캠페인이 계정에 묶여 보인다" width="45%">
 </p>
 
 ### 2-2. 잘못된 제출은 업로드 시점에 먼저 알려준다 (문제 2)
@@ -130,10 +113,9 @@ Instagram ID는 바뀔 수 있으므로 식별자가 아니라 **회원에 딸�
 
 여기서 중요한 결정은 **경고를 차단으로 만들지 않은 것**이다. 캡처 판정이 틀릴 수도 있는데, 그때 제출을 막아 버리면 정상 제출한 크리에이터가 이탈한다. 그래서 경고는 보여주되 제출은 막지 않는다.
 
-<!-- 비교: 플랫폼별 사전 가이드 / 업로드 직후 경고 -->
 <p align="center">
-  <img src="" alt="업로드 전 플랫폼별 캡처 경로 가이드" width="45%">
-  <img src="" alt="업로드 직후 잘못된 캡처 경고" width="45%">
+  <img src="/assets/img/blog/influencer-hub/capture-guide.png" alt="업로드 전에 보여 주는 플랫폼별 캡처 경로 가이드와 캡처 샘플" width="45%">
+  <img src="/assets/img/blog/influencer-hub/wrong-capture-warning.png" alt="인사이트가 아닌 사진을 올리면 바로 뜨는 경고와 올바른 캡처 예시" width="45%">
 </p>
 
 ### 2-3. 재제출은 링크 하나로 끝낸다 (문제 1, 2)
@@ -142,10 +124,12 @@ Instagram ID는 바뀔 수 있으므로 식별자가 아니라 **회원에 딸�
 
 마케터가 반려 사유(값 누락·스크린샷 불일치·재캡처·URL 불일치)와 다시 확인할 지표를 고르면(OCR 불일치 지표는 자동 선택), **사유와 이전 제출 내용이 채워진 재제출 링크**가 LINE으로 발송된다. 크리에이터는 표시된 항목만 고쳐 다시 내면 된다. 로그인 기반이라 재제출은 자동으로 같은 사람, 같은 게시물에 이어진다.
 
-<!-- 비교: 이전 LINE 개별 재요청 vs 이후 반려 사유 선택 → 재제출 링크 -->
 <p align="center">
-  <img src="" alt="이후: 반려 사유와 재확인 지표 선택 화면" width="45%">
-  <img src="" alt="이후: 이전 값이 채워진 재제출 화면" width="45%">
+  <img src="/assets/img/blog/influencer-hub/admin-resubmit-request.png" alt="마케터가 반려 사유를 고르는 화면. OCR과 값이 다른 좋아요·조회수 항목은 미리 체크되어 있다" width="90%">
+</p>
+
+<p align="center">
+  <img src="/assets/img/blog/influencer-hub/creator-resubmit.png" alt="크리에이터가 받는 재제출 화면. 이전 제출 값이 채워져 있고 다시 확인할 항목에 要確認 표시가 붙는다" width="45%">
 </p>
 
 ### 2-4. 연락은 플랫폼 안에서 한다 (문제 2)
@@ -157,11 +141,7 @@ LINE 앱, Instagram 앱, 시트를 오가던 연락 업무를 Admin 안으로 �
 - **블랙리스트**: SNS ID·프로필 URL·이메일을 붙여넣어 일괄 등록하고, 모집 선정 시 경고한다.
 - **LINE 일괄 DM**: DB 필터나 태그 결과에서 대상을 골라 바로 발송한다. 친구가 아니라서 건너뛴 건도 보여주고 다시 보낼 수 있다.
 
-<!-- 비교: 이전 LINE 앱 개별 발송 vs 이후 Admin DM 대상 선택·발송 -->
-<p align="center">
-  <img src="" alt="이전: LINE 앱에서 개별로 보내던 메시지" width="45%">
-  <img src="" alt="이후: 태그·필터로 대상을 골라 일괄 발송" width="45%">
-</p>
+<!-- TODO-IMG: 비교 — 이전 LINE 앱 개별 발송 vs 이후 Admin 태그·필터 일괄 발송 -->
 
 ### 2-5. 스크린샷 OCR 대조 (문제 3)
 
@@ -182,10 +162,8 @@ LINE 앱, Instagram 앱, 시트를 오가던 연락 업무를 Admin 안으로 �
 
 OCR 성능은 감으로 판단하지 않았다. **마케터가 확인을 마친 제출을 라벨셋으로 뽑아** 플랫폼·지표별 정확도를 측정했고, 개선 전에 OCR을 돌린 과거 제출도 **비어 있는 필드만** 다시 채우는 재실행 파이프라인을 만들었다. 기존 값과 검수 상태는 건드리지 않고, 기본은 dry-run이다.
 
-<!-- TODO-IMG: 제출 검토 화면 — 지표별 MATCH/MISMATCH/NOT_FOUND/AMBIGUOUS 배지 -->
 <p align="center">
-  <img src="" alt="이전: 스크린샷을 보며 시트에 수기 입력" width="45%">
-  <img src="" alt="이후: 지표별 OCR 판정이 붙은 검토 화면" width="45%">
+  <img src="/assets/img/blog/influencer-hub/admin-review-table.png" alt="제출 목록. OCR과 입력값이 어긋난 건에는 확인 필요(불일치), 지표를 읽지 못한 건에는 OCR 미검출 표시가 붙는다" width="90%">
 </p>
 
 ### 2-6. 검수 화면은 예외 건을 빠르게 보게 만든다
@@ -195,9 +173,6 @@ OCR 성능은 감으로 판단하지 않았다. **마케터가 확인을 마친 
 - Enter와 화살표로 지표 사이를 오가며 편집하고, 입력칸 아래에 OCR 값을 함께 보여준다.
 
 <!-- TODO-IMG: 동일 크리에이터 묶음 표시 + 키보드 편집 화면 -->
-<p align="center">
-  <img src="" alt="동일 크리에이터 묶음 표시가 있는 검수 화면" width="90%">
-</p>
 
 ### 2-7. 보고와 수집은 자동으로 (문제 4)
 
@@ -205,10 +180,16 @@ OCR 성능은 감으로 판단하지 않았다. **마케터가 확인을 마친 
 - **외부 데이터 수집**: Meta Graph API(Business Discovery)로 인플루언서 계정·게시물 정보를 매일 수집하고, YouTube Data API로 채널·영상 통계를 보강한다.
 - **동시성**: 제출 데이터와 작업 이벤트를 같은 트랜잭션에 저장(Outbox)한 뒤 바로 `202 Accepted`를 돌려준다. OCR은 BullMQ 워커가 비동기로 처리하고, idempotency key로 같은 제출이 두 번 처리되지 않게 했다.
 
-<!-- 비교: 이전 CSV 붙여넣기 vs 이후 매시간 동기화된 시트 -->
+<!-- TODO-IMG: 비교 — 이전 CSV 붙여넣기 vs 이후 매시간 동기화된 캠페인 시트 -->
+
+### 2-8. 제출 화면에 들어올 이유를 하나 더 만든다
+
+성과 제출은 크리에이터에게 숙제에 가깝다. 제출만 받는 화면이면 마감 직전에만 열린다. 그래서 Creator 홈에 **이번 주 레퍼런스**를 붙였다. 수집해 둔 채널·영상 통계에서 그 크리에이터와 비슷한 채널의 영상 중 **평소 성과보다 많이 반응이 온 것**을 골라 보여준다. 기준 카테고리는 크리에이터가 직접 바꿀 수 있다.
+
+제출 업무 자체를 줄이는 기능은 아니다. 다만 제출하러 들어온 김에 볼 것이 있으면 화면을 여는 빈도가 달라진다고 봤다.
+
 <p align="center">
-  <img src="" alt="이전: CSV를 받아 시트에 붙여넣던 보고" width="45%">
-  <img src="" alt="이후: 매시간 자동 동기화되는 캠페인 시트" width="45%">
+  <img src="/assets/img/blog/influencer-hub/weekly-reference.png" alt="비슷한 채널에서 평균보다 반응이 좋았던 영상을 모아 보여주는 이번 주 레퍼런스" width="45%">
 </p>
 
 **기술 스택**: Turborepo 모노레포, Next.js(App Router), NestJS(REST + OpenAPI), BullMQ(Redis), MySQL + Prisma, NCP Object Storage, Docker. 처음부터 MSA로 쪼개지 않고 **모듈형 모놀리스 + 비동기 워커**로 시작했다.
@@ -286,9 +267,6 @@ OCR 응답 시간은 중앙값 4.1초다. 개선 전에 처리된 과거 제출�
 - 같은 광고그룹의 "다음 광고"로 바로 이어서 제출하는 흐름도 실제로 쓰이고 있다. 한 번 들어온 김에 남은 제출을 끝내는 것이다.
 
 <!-- TODO-IMG: 결과를 보여 주는 차트 (잘못된 캡처 비율 추이, 마케터 수정량 추이 등) -->
-<p align="center">
-  <img src="" alt="개선 전후 잘못된 캡처 비율과 마케터 수정량 추이" width="90%">
-</p>
 
 ### 측정의 한계
 
